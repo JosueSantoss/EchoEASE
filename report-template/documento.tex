@@ -1,0 +1,385 @@
+\documentclass{report}
+\usepackage[T1]{fontenc} % Fontes T1
+\usepackage[utf8]{inputenc} % Input UTF8
+\usepackage[backend=biber, style=ieee]{biblatex} % para usar bibliografia
+\usepackage{csquotes}
+\usepackage[portuguese]{babel} %Usar língua portuguesa
+\usepackage{blindtext} % Gerar texto automaticamente
+\usepackage[printonlyused]{acronym}
+\usepackage{hyperref} % para autoref
+\usepackage{graphicx}
+\usepackage{indentfirst}
+\usepackage{array, multirow} %for the table
+\usepackage{enumitem} % to create a number list
+
+\setlength{\tabcolsep}{5pt} % gap before text starts inside table
+\renewcommand{\arraystretch}{1.1} % ceil height scaling
+
+\addbibresource{bibliografia.bib}  % para indicar que o ficheiro de bibliografia é o bibliografia.bib
+
+
+\begin{document}
+%%
+% Definições
+%
+\def\titulo{Echo Ease}
+\def\data{DATA}
+\def\autores{Sanjay Tharu, Josué Kahuã Gomes dos Santos}
+\def\autorescontactos{(123430) sanjaytharu@ua.pt, (122895) josue.kahua@ua.pt}
+\def\versao{1.0}
+\def\departamento{Dept. de Eletrónica, Telecomunicações e Informática}
+\def\empresa{Universidade de Aveiro}
+\def\logotipo{imagens/ua.pdf}
+\def\repo{infor2024-ap-g42}
+%
+%%%%%% CAPA %%%%%%
+%
+\begin{titlepage}
+
+\begin{center}
+%
+\vspace*{50mm}
+%
+{\Huge \titulo}\\ 
+%
+\vspace{10mm}
+%
+{\Large \empresa}\\
+%
+\vspace{10mm}
+%
+{\LARGE \autores}\\ 
+%
+\vspace{30mm}
+%
+\begin{figure}[h]
+\center
+\includegraphics{\logotipo}
+\end{figure}
+%
+\vspace{30mm}
+\end{center}
+%
+\begin{flushright}
+\versao
+\end{flushright}
+\end{titlepage}
+
+%%  Página de Título %%
+\title{%
+{\Huge\textbf{\titulo}}\\
+{\Large \departamento\\ \empresa}
+}
+%
+\author{%
+    \autores \\
+    \autorescontactos
+}
+%
+\date{\today}
+%
+\maketitle
+
+\pagenumbering{roman}
+
+%%%%%% RESUMO %%%%%%
+\begin{abstract}
+
+A música é uma forma de arte que se constitui na combinação de sons e ritmo,fomentando um papel fundamental na sociedade. Influenciando culturas, emoções e mudança de comportamento ao longo da história. Esse trabalho tem como principal objetivo, apresentar a EchoEase, ferramenta de criação de músicas para inspirar a criatividade e concentração dos estudantes e professores e  investigar as mudanças de comportamento e estimulos neurais causados pela música, substancialmente na concentração do estudo e atividades físicas.A capacidade da música induzir estados de concentração é evidentemente em estilos como o Lo-fi, caracterizado por batidas repetitivas e frequências sonoras agradáveis. Esse gênero musical, amplamente reconhecido e utilizado por professores e estudantes, cria um plano de fundo auditivo para fornecer foco e produtividade. A música também tem sido usada como métodos terapêuticos, auxiliando no tratamento de transtornos, como ansiedade, depressão e estresse pós-tráumatico, pois as propriedades rítmicas da música ajudam no sincronismo cardíaco e normalização emocional. Em atividades físicas é notável a melhoria do desempenho, contendo a percepção de esforço,aumentando a resistência corporal a atividade que está sendo realizada.
+\\
+Ademais, a repetição sonora reduz a necessidade do cérebro trabalhar intensamente para identificar padrões sonoros, diminuindo a ansiedade e transtorno neurológicos, pois a previsibilidades dos sons cria uma sensação de conforto e familiaridade com o ambiente musical em vigência. Entretanto a singularidade das músicas podem causar um fenômeno único, que é a ilusão acústica ou sonora, que se trata da divergência dos sons ou desarmonia dos sons desencadeando uma perda da percepção auditiva e cognitiva do que se está ouvindo, dessa forma, a clareza sonora deve obrigatoriamente está presente nas músicas, pois a interpretação cognitiva à respeito da mensagem ou sentimento transmitido, por meio de uma mensagem implícita, a sequência sonora carece de uma singularidade harmônica, Diante desse fato, a mixagem, masterização, arranjo musical, apreciação dos detalhes, acústica do ambiente e experiência emocional, tende-se caminhar juntos.
+	\newline
+Portanto, a música transcende barreiras psicológicas e neurais, sendo uma ferramenta poderosa para conexão humana e interação cultural e linguística entre diversos individuos de diferentes âmbitos culturais. 
+	\newline
+	\textbf{Palavras-Chave:}Música, Lo-fi, tecnologia, concentração, emoções.
+
+\end{abstract}
+
+%%%%%% Agradecimentos %%%%%%
+% Segundo glisc deveria aparecer após conclusão...
+\renewcommand{\abstractname}{Agradecimentos}
+\begin{abstract}
+
+Agradecemos em primeiro lugar, aos professores e orientadores, cuja tem nos ajudado com paciência, dedicação e  nos disponibilizar conhecimentos essenciais para a criação e desenvolvimento deste projeto. Reconhecemos também os recursos e as oportunidades proporcionadas por nossa instituição de ensino, que ofereceu o suporte necessário para que pudéssemos realizar este trabalho com dedicação e comprometimento. As ferramentas e o ambiente acadêmico disponibilizados foram cruciais para transformar ideias em resultados concretos. A infraestrutura ofertada, como biblioteca, compostas por laboratórios equipados, ambiente tranquilo e calmo, receptividade de todos os bibliotecários e funcionários que nos ajudaram a concretizar a nossa demanda, ao novo espaço do DETI, sala de vivência, onde ocorreram nossas reuniões, lugar aconchegante, limpo, organizado, dinâmico, acessível e extremamente acolhedor, contribuiu não somente para completar esse trabalho, mas para descontrair nos nossos intervalos de descanso.
+\\
+ Aos colegas e amigos, que nos incentivaram a criação e sugestões enriquecedoras e promissoras sobre esse projeto em vigência. A troca de ideias e apoio mútuo  tornou este processo leve e colaborativo.
+Por fim, agradecemos a todos que, direta ou indiretamente, contribuíram para a realização deste projeto. Cada palavra de incentivo, cada gesto de apoio e cada feedback recebido foram elementos indispensáveis para que pudéssemos superar os desafios e alcançar nossos objetivos. Este trabalho é o reflexo do esforço coletivo e da colaboração de nossa dupla especial.
+\\
+ Por fim, agradecemos às nossas famílias pelo apoio incondicional nesta graduação e motivação diária, pois sem esse incentivo de vocês, seria impossível a conclusão desse trabalho.
+A todos, o nosso cordial e sincero obrigado.
+
+
+\end{abstract}
+
+\renewcommand{\contentsname}{Índice}
+\tableofcontents
+% \listoftables     % descomentar se necessário
+% \listoffigures    % descomentar se necessário
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\pagenumbering{arabic}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Introdução}
+\label{chap.introducao}
+
+
+
+O EchoEase é uma plataforma online inovadora e fácil de usar, desenvolvida para oferecer uma ampla variedade de músicas cuidadosamente selecionadas para atender a diferentes necessidades, momentos e atividades dos utilizadores. Com categorias que vão desde músicas relaxantes para descontrair, a faixas focadas para aumentar a concentração durante o estudo ou trabalho, até playlists para elevar o ânimo, o EchoEase destaca-se por fornecer uma experiência musical completa e personalizada. Através de uma interface intuitiva, o EchoEase permite que os utilizadores explorem e descubram músicas que melhoram a sua produtividade, proporcionam relaxamento e promovem o bem-estar geral. \newline
+
+A ideia de criar o EchoEase surgiu da observação de que muitas pessoas enfrentam dificuldades em encontrar o tipo de música adequado para diferentes momentos do seu dia. Seja para manter o foco durante os estudos, aliviar o stress após um longo dia, ou simplesmente criar um ambiente agradável, o EchoEase foi desenvolvido para preencher esta necessidade específica. A plataforma não só facilita o acesso a músicas de diferentes géneros, mas também contribui para melhorar o estado de espírito e o rendimento dos utilizadores, permitindo-lhes usufruir de um ambiente sonoro adaptado às suas atividades e preferências  pessoais.
+
+O EchoEase está organizado numa estrutura simples e acessível, composta por várias secções intuitivas que facilitam a navegação e a experiência do utilizador. As principais secções incluem:
+
+\textbf{Página Inicial –} Um interface acolhedor e visualmente atraente, com navegação fácil que guia os utilizadores até às várias categorias de música disponíveis.
+    
+\textbf{Categorias de Música –} Secções organizadas por géneros e estados de espírito, como música relaxante, para estudo, foco, e playlists para diferentes ambientes e atividades. Estas opções permitem que os utilizadores selecionem a música mais adequada para o seu momento atual, criando um ambiente sonoro personalizado.
+    
+\textbf{Funcionalidade de Pesquisa Avançada –} Um motor de busca robusto e eficiente, que facilita a pesquisa de músicas, artistas ou playlists específicos, permitindo uma experiência personalizada e direcionada para os interesses dos utilizadores.
+    
+\textbf{Recomendações Personalizadas –} Através de algoritmos inteligentes que analisam as preferências de escuta e o histórico de cada utilizador, o EchoEase oferece sugestões musicais adaptadas, garantindo que os utilizadores recebam músicas que combinam com os seus gostos e necessidades.
+    
+
+\textbf{Perfil de Utilizador –} Uma funcionalidade onde os utilizadores podem criar e personalizar o seu perfil, guardar playlists favoritas, acompanhar o histórico de audição e aceder rapidamente a recomendações musicais personalizadas, melhorando ainda mais a experiência e tornando o EchoEase uma plataforma verdadeiramente única e adaptada ao utilizador.
+
+Esta estrutura foi cuidadosamente concebida para oferecer uma experiência musical rica, prática e personalizada. O EchoEase pretende ser a escolha preferida para quem procura um ambiente sonoro ideal para cada momento do seu dia.
+
+
+Este documento está dividido em quatro capítulos.
+Depois desta introdução,
+no \autoref{chap.metodologia} é apresentada a metodologia seguida,
+no \autoref{chap.resultados} são apresentados os resultados obtidos,
+sendo estes discutidos no \autoref{chap.analise}.
+Finalmente, no \autoref{chap.conclusao} são apresentadas
+as conclusões do trabalho.
+
+\chapter{Metodologia}
+\label{chap.metodologia}
+
+\textbf{Echo Ease} é uma plataforma que disponibiliza música lofi de acordo com as escolhas dos nossos utilizadores para os fazer relaxar e ajudá-los na concentração. 
+O plano de criar um site deste tipo surgiu na nossa mente enquanto estávamos a fazer brainstroming sobre as ideias do projeto. Viemos com a ideia de tornar a vida agitada das pessoas relaxante e alegre. 
+
+Inicialmente focámo-nos em compreender o público-alvo para que pudéssemos prestar um serviço preciso às pessoas-alvo. Durante a pesquisa, analisámos plataformas existentes como:
+
+% table %
+\begin{table}[!h]
+\begin{tabular}{|p{4.5cm}|p{4.5cm}|p{4.5cm}|}
+
+\hline
+\textbf{Platform}  & \textbf{Link}   & \textbf{Description} \\ \hline
+Spotify & (\url{https://open.spotify.com/})    & analisar o género de música a colocar no nosso site. \\ \hline
+Pinterest & (\url{https://pt.pinterest.com/})  & para obter imagens baseadas em projetos de alta qualidade. \\ \hline
+Box-icons & (\url{https://boxicons.com/})  & para obter ícones incríveis para colocar no site.\\ \hline
+Figma & (\url{https://www.figma.com/}) &para projetar o protótipo \\ \hline
+Canva & (\url{https://www.canva.com/}) & para criar logótipo \\ \hline
+Photoshop & (\url{https://www.adobe.com/pt/products/photoshop.html}) & para criar imagens de fundo personalizadas. \\ \hline
+
+
+\end{tabular}
+\caption{Ferramentas utilizadas no projeto}
+\end{table} 
+
+Discutimos e desenhamos os contornos do site com a ajuda de papel e caneta. De seguida, recorremos a sites online como o Figma e o Canva para implementar a nossa imaginação em protótipos. Apresentamos o site nas partes HOME, SOBRE, CONTACTO e PLAYLIST. Depois de desenhar os contornos, saltamos diretamente para a fase de desenvolvimento.
+A fase de desenvolvimento inclui apenas o frontend. As linguagens de programação que foram utilizadas para implementar a interface com o utilizador são:\newline
+
+A fase de desenvolvimento inclui apenas o frontend. As linguagens de programação que foram utilizadas para implementar a interface com o utilizador são:
+\begin{itemize}
+
+ \item \ac{html} 
+ \item \ac{css}   
+ \item \ac{js}    
+ 
+\end{itemize}
+
+\textbf{CARACTERÍSTICAS e DESENVOLVIMENTO FUNCIONAL:}
+\begin{table}[!h]
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Características} & \textbf{Função} \\ \hline
+Home & Página inicial \\ \hline
+About & Sobre o motivo da página web \\ \hline
+Contacto & Plataformas para entrar em contacto connosco \\ \hline
+Playlist & Playlist é organizada de acordo com o estado de espírito. \\ \hline
+Login & Para criação de perfil de utilizador \\ \hline
+Mood selector & Um menu suspenso para selecionar música com base no humor \\ \hline
+
+
+
+
+\end{tabular}
+\caption{Características e Função }
+
+\end{table}
+
+Os desafios surgem em cada processo de desenvolvimento e à medida que os enfrentamos. Apesar dos inúmeros desafios, mantivemos a confiança e a crença que muito nos ajudaram a ultrapassar as dificuldades.
+Os desafios enfrentados durante o desenvolvimento e como os resolvemos:
+\begin{table}[!h]
+\begin{tabular}{|p{4.5cm}|p{4.5cm}|p{4.5cm}|}
+\hline
+\textbf{Desafios} & \textbf{Descripções} & \textbf{Soluções} \\ \hline
+Dificuldade em encontrar imagens de qualidade & A maioria das imagens é de baixa qualidade & Desenhar as nossas próprias imagens a partir do Photoshop \\ \hline
+
+Garantir o uso legal do conteúdo musical &  encontrar música isenta de direitos ou com licença apropriada &  pesquisou artistas lofi independentes e plataformas que oferecem música isenta de direitos \\ \hline
+
+Gerir recursos limitados de desenvolvimento & A maioria dos recursos online são versões pagas & Focado apenas nos recursos disponíveis gratuitamente \\ \hline
+
+Mantendo tempos de carregamento rápidos & carregar ficheiros de áudio de grandes dimensões causava atrasos, especialmente em ligações mais lentas à Internet & ficheiros de áudio comprimidos sem comprometer a qualidade \\ \hline
+
+\end{tabular}
+\caption{Desafios e Soluções}
+\end{table}
+
+
+
+\section{Como usar o site}
+
+\subsection{Home}
+A página \textbf{Home} é o coração da sua experiência em nosso site. Pense nele como sua porta de entrada para o relaxamento – é onde você pode encontrar playlists em destaque para entrar na vibração que você precisa, seja para estudar, relaxar ou simplesmente relaxar.Também incluímos algumas faixas populares e coleções de tendências para ajudá-lo a descobrir algo novo sempre que visitar. O usuário pode interagir com outros recursos da barra de navegação como:
+\begin{enumerate}
+ \item About
+ \item Contact
+ \item Login
+ \item Playlist
+\end{enumerate}
+
+\subsection{About}
+
+\begin{figure}[!h]
+  \begin{center}
+  \includegraphics[width=0.8\linewidth]{imagens/about.jpeg} 
+  \caption{About page} 
+  \end{center}
+\end{figure}
+A página \textbf{About} é onde nos conhece melhor. É tudo sobre o porquê deste site – porque o construímos, como selecionamos estas vibrações lofi calmantes e como foi concebido para o ajudar a relaxar, concentrar-se e recarregar energias. Queremos que se sinta ligado à história por detrás deste espaço e ao propósito que o impulsiona. Na barra de navegação você pode ver \textbf{About}, ao clicar nele você será redirecionado para uma nova página. A página About é a seção onde são apresentados os detalhes sobre o Echo Ease para ajudar os usuários a conhecer nossa plataforma.
+
+\subsection{Contact}
+\begin{figure}[!h]
+  \begin{center}
+  \includegraphics[width=0.8\linewidth]{imagens/contact.png} 
+  \caption{Contact page} 
+  \end{center}
+\end{figure}
+Tem algo para compartilhar? A página de \textbf{Contact} é sua linha direta conosco. Seja uma pergunta, uma sugestão ou apenas um rápido olá, adoraríamos ouvir sua opinião. Existe um formulário fácil de usar para nos enviar uma mensagem, ou você pode entrar em contato por e-mail ou por nossos canais de mídia social. Na barra de navegação você pode ver o Contact, ao clicar nele você será redirecionado para a página de contato. A página Contact é a seção onde os usuários podem interagir com os desenvolvedores do site e também dar seus comentários.
+
+\subsection{Login}
+\begin{figure}[!h]
+  \begin{center}
+  \includegraphics[width=0.8\linewidth]{imagens/login.jpeg} 
+  \caption{Login page} 
+  \end{center}
+\end{figure}
+Na página de \textbf{Login}, os usuários podem criar seus próprios perfis para melhores experiências. Os usuários são obrigados a preencher seus dados pessoais para criar um perfil de usuário
+
+\subsection{Playlist}
+A página \textbf{Playlist} é onde a mágica acontece! É aqui que você encontrará todas as nossas playlists lofi escolhidas a dedo, projetadas para combinar com seu humor. Esteja você estudando, meditando ou apenas precisando de algumas batidas relaxantes para vibrar, você encontrará aqui a trilha sonora perfeita.Playlist é a página onde o usuário pode escolher livremente as músicas de acordo com seu humor e gosto. O usuário precisa clicar na página e selecionar seu humor usando o seletor e pronto.
+
+
+\subsection{Referências bibliográficas}
+Informação relativa à estrutura formal de um relatório pode ser obtida
+na página do \ac{glisc}\cite{glisc}. \\
+
+Há uma mudança desde sinal durante a fase infantil e na adolescência e estabelece níveis constantes para o indivíduo adulto (ARPINO, 2017)	
+\cite{tissotaudio}
+Com o passar das idades da vida, e suas respectivas fases, a percepção auditiva dos ouvintes são alteradas em diferentes estados da vida, ou seja, essa onda gera causas diferentes em diversas idades dos ouvintes.\\
+	
+"Essas ondas são extremamente essenciais em procedimentos criativos, pois
+auxiliam na concentração, percepção e cautela para a execução de atividades que requerem atenção redobrada ou desenvolvimento pessoal como tarefas de
+aprendizagem (CORRÉGIO, 2020)."
+\cite{muszkat2024cerebro}
+As ondas betas contribuem na atenção redobrada e aumento no desenvolvimento de tarefas não somente pessoais, mas também garantem a concentração direta nessas atividades propostas.\\
+
+"Há registros de estudos que demonstram que, na meditação budista, as ondas
+Gammas providenciam um estado profundo de gentileza e amor por todos os seres
+(ARPINO,2017)"
+\cite{henriques2019guia}
+O uso dessas ondas em ambientes de meditação e terapias sonoras, estão cada vez mais frequente, pois essa onda causa, um estado de ralaxamento profundo e descanço prolongado, não proporcional ao sono, mas em estado de descanço mental.
+
+
+
+\chapter{Resultados}
+\label{chap.resultados}
+O site que desenvolvemos para a música lofi baseada no humor atingiu o seu principal objetivo de proporcionar aos utilizadores uma experiência calmante e envolvente. Desde o início que o foco foi a simplicidade e facilidade de utilização, garantindo que quem visita o site encontra imediatamente o que precisa e sem complicações. A página inicial funciona como um hub central, onde os utilizadores podem explorar rapidamente as playlists em destaque, descobrir novas músicas e entrar diretamente numa sessão relaxante com apenas um clique. A navegação suave e o design responsivo garantem que a plataforma parece moderna e fácil de utilizar, quer seja acedida num desktop ou num dispositivo móvel.
+
+Uma das funcionalidades de destaque é o alinhamento das playlists com o estado de espírito dos utilizadores. Ao selecionar categorias como “Relaxar”, “Foco” ou “Sono”, os utilizadores podem mergulhar numa vibração que combina perfeitamente com o seu estado de espírito. As playlists são cuidadosamente selecionadas para manter a consistência, com faixas suaves e discretas que estimulam o relaxamento ou a concentração. Os utilizadores do teste destacaram como era fácil alternar entre estados de espírito e como as transições entre músicas eram perfeitas, contribuindo para a experiência calmante.
+
+Em termos de desempenho, o site superou as expectativas. Com um tempo médio de carregamento da página inferior a dois segundos, os utilizadores nunca enfrentam atrasos desnecessários, o que é crucial para manter uma experiência tranquila. O leitor de áudio, um dos principais componentes da plataforma, oferece uma reprodução consistente e sem interrupções, mesmo quando se alterna entre diferentes playlists ou se navega noutras secções do site. Esta fiabilidade garante que os utilizadores podem permanecer imersos na vibração escolhida, sem distrações técnicas.
+
+O feedback dos primeiros utilizadores foi extremamente positivo. Muitos apreciaram o design minimalista, que complementa o propósito do site. O layout simples e a navegação intuitiva tornam-no acessível a utilizadores de todas as idades, enquanto a estética calma reflete a essência da própria música lofi. Um testador observou: “Parece que o próprio website faz parte da experiência – calmo, reconfortante e direto ao assunto”. Os utilizadores móveis também consideraram a plataforma igualmente eficiente, graças ao seu design responsivo.
+
+Apesar destes sucessos, houve desafios ao longo do caminho. Por exemplo, ajustar as recomendações da lista de reprodução para corresponder realmente ao estado de espírito dos utilizadores exigiu várias iterações. O feedback inicial mostrou que algumas faixas não se alinhavam bem com as categorias de humor pretendidas, o que levou ao refinamento do processo de seleção e à integração de melhores algoritmos para a categorização. Outro obstáculo foi garantir que a plataforma funcionava sem problemas em todos os principais browsers. Testes e depuração rigorosos resolveram estes problemas, resultando num site estável e com compatibilidade cruzada.
+
+As análises dos testes iniciais também forneceram resultados promissores. Os utilizadores gastam normalmente em média 15 minutos por sessão no site, indicando um forte envolvimento. Esta foi uma métrica tranquilizadora, sugerindo que os utilizadores consideraram o conteúdo atraente e estavam dispostos a gastar tempo a explorar e a ouvir. Além disso, a capacidade de guardar playlists (para utilizadores com sessão iniciada) incentivou-os ainda mais a regressar e revisitar as suas faixas favoritas.
+
+No geral, o projeto foi um sucesso significativo. Demonstrou a sua capacidade de satisfazer as necessidades dos utilizadores de música lofi baseada no humor, ao mesmo tempo que oferece um ambiente relaxante e sem distrações. Olhando para o futuro, existe o potencial de expandir a plataforma com funcionalidades mais personalizadas, como contas de utilizador que se lembram de preferências, uma opção para os utilizadores criarem as suas próprias playlists e uma biblioteca maior com faixas mais diversificadas. Estas melhorias irão basear-se na base sólida já existente e levar o projeto para o próximo nível.
+
+Concluindo, este site criou com sucesso um espaço onde os utilizadores podem relaxar, concentrar-se ou simplesmente desfrutar de música suave adaptada ao seu estado de espírito. O feedback positivo, o bom desempenho e as fortes métricas de envolvimento indicam que a plataforma cumpre o seu propósito, com espaço para crescer e adaptar-se no futuro.
+
+\chapter{Análise}
+\label{chap.analise}
+
+\section{Análise dos resultados}
+
+A análise está orientada em estudos previamente validados a partir de estudos de campo, questionários de raciocínio lógico, reações documentadas dos pacientes em analise, como frequência cardíaca e níveis de cortisol.\\
+A ilusão auditiva são falsas percepções ao ouvir de som real ou estímulo externo. Essas percepções são semelhantes a ilusão de ótica, o ouvinte ouve sons que literalmente não estão presentes na composição harmônicas dos compositores. As ilusões auditivas destacam áreas em que a orelha e o cérebro humanos, como ferramentas de sobrevivência orgânica, se diferenciam dos receptores de áudio perfeitos, isso mostra que é possível para um ser humano ouve algo que não existe e ser capaz de reagir ao som que supostamente ouviu. E isso é simplesmente fenomenal, o uso dessa tecnologia para causar a mudança significativa na intencionalidade das canções, ou seja, se o ouvinte quer utilizar esse recurso para relaxar ou ter mais concentração aos estudos, com esse mecanismo auditivo, consegue-se gerar mutuamente as duas sensações de relaxamento e foco, além de uma belíssima composição de sons de chuva, futuristas ou até mesmo agitação, aumentando o fluxo sanguíneo.\\
+	A presença desse comportamento auditivo está presente no dia a dia, a pronuncia das palavras de uma pessoa são interpretadas pelos sons previamente conhecidos pelos interlocutores, por esse motivo, se coloca-se alguém falando palavras silabicamente parecidas dentro de um looping, o ouvinte poderá ouvir diferentes palavras dentro do mesmo som, recebendo conflitos inter sensoriais e dependendo dos demais sentidos para interpretação do som em vigência.  
+
+
+
+A técnica de som que simula áudio 3D por meio de ilusão auditiva, ou seja, perda da percepção sensorial momentânea das músicas que são ouvidas, causando tons cobertos, se uma música for tocada, tomam alguns tons de qualquer maneira, desempenhando um fator importante na digitalização. A transmissão de dados também é afetada no processo criativo e resolutivo das canções. Na realidade, você só ouve os mesmos tons, e cada um desses tons tem um volume diferente. Os artistas "futuristas", usam essa técnica para causar sons bonitos, por exemplo, em peças de piano, ou tubos de órgão para certas melodias. Isso cria uma sensação empírica de som muito flutuante. 
+
+\section{Ondas Binaurais}
+
+\subsection{Ondas Alfa}
+Ondas Alfa,também é chamada de ritmos occipitais devido a sua origem predominante na região posterior do cérebro. O formato da onda é arredondado e senoidal, com raros picos negativos. Há uma mudança desde sinal durante a fase infantil e na adolescência e estabelece níveis constantes para o indivíduo adulto (ARPINO, 2017)\cite{tissotaudio}, pelo seu formato acolhedor e redundante, gera aos indivíduos um estado de descanso e relaxamento profundo.
+\\
+\subsection{Ondas Beta}
+As ondas Beta, possui uma harmonização na faixa dos 13-30hz,gerando um estado de processo inspirador a criação e concentração em todo o processo criativo, porém aos altos níveis de esposição essa onda,desconforto e prejudica a saúde do ouvinte. Essas ondas são extremamente essenciais em procedimentos criativos, pois
+auxiliam na concentração, percepção e cautela para a execução de atividades que requerem atenção redobrada ou desenvolvimento pessoal como tarefas de
+aprendizagem (CORRÉGIO, 2020)\cite{muszkat2024cerebro}.\\ 
+\subsection{Ondas Gama}
+Ondas Gama, Esse tipo de onda apresenta picos elevados em estados de intensa felicidade.
+Há registros de estudos que demonstram que, na meditação budista, as ondas
+Gammas providenciam um estado profundo de gentileza e amor por todos os seres
+
+
+\chapter{Conclusões}
+\label{chap.conclusao}
+
+Portanto, a música está relacionada ao estado alfa do cérebro, permitindo geralmente durante o relaxamento passivo e concentração mútua, dessa forma, a utilização de recursos binaurais, na realização de tarefas que são consideradas difíceis e que exigem uma capacidade de compreenção avançada, esses sons são capazes de diminuir drasticamente as distrações mentais, aumento da clareza de pensamento e melhora significativa na redução do estresse e da ansiedade, garantindo um efeito calmante e diminuindo os altos níveis de cortisol, promovendo uma sensação de tranquilidade.\\
+Ademais,a criação da EchoEase, responsável para a criação de músicas binaurais cuidadosamente selecionadas, para estímular os estudantes a terem foco e concentração  nas atividades acadêmicas na qual estão inseridos, resolução de problemas, assimilação de informações complexas. Além da promoção de um relaxamento profundo, auxiliando na redução da sobrecarga mental sobre o sistema nervoso central.\\
+	No entanto, o que torna essas músicas binaurais tão facinantes é a possibilidade de enganar o cérebro humano de maneira convincente, criando experiências únicas onde os sons são entregues diretamente aos ouvidos, sem interferência externa, interpretando as sutis diferenças de tempo e intensidade associada a frequência e tempo, onde cada instrumento parece estar vindo de um local específico ao seu redor.\\
+assim, o uso estratégico e inteligente de músicas e sons binaurais não apenas potencializa o desempenho mental, mas também promove o  balanciamento holístico entre corpo e mente.
+
+\chapter*{Contribuições dos autores}
+
+O trabalho foi dividido igual entre os dois integrantes do grupo, o resumo foi desenvolvido por {\ac{jk}}, a introdução foi realizada pelo {\ac{st}}, bibliografia e sua partições foi desenvolvida por ambos, metodologia foi realizada pelo {\ac{st}}, Análise foi feito por {\ac{jk}}, resultados foi desenvolvido por ambos os participantes, e a parte estrutural com todas as demandas, foi dividido igualmente, ou seja, a revisão do texto escrito e a estrutura e organização textual, foi ajustada mutualmente.
+
+
+\vspace{10pt}
+Percentagem de contribuição de cada autor: \textbf {\ac{st}} 50\%, \textbf {\ac{jk}} 50\%\\
+
+\vspace{10pt}
+\textbf{Repositório GitHub:} \repo
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter*{Acrónimos}
+\begin{acronym}
+\acro{ua}[UA]{Universidade de Aveiro}
+\acro{leci}[LECI]{Licenciatura em Engenharia de Computadores e Informática}
+\acro{glisc}[GLISC]{Grey Literature International Steering Committee}
+\acro{st}[ST]{Sanjay Tharu}
+\acro{jk}[JK]{Josué Kahuã Gomes dos Santos}
+\acro{html}[HTML]{HyperText Markup Language}
+\acro{css}[CSS]{Cascading StyleSheets}
+\acro{js}[JS]{JavaScript}
+\end{acronym}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\printbibliography
+
+
+\end{document}

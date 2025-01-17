@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>SignUp</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link rel="stylesheet" href="Styles/register.css" />
+    <script src="register.js"></script>
+  </head>
+  <body> 
+    <!-- Navigation Bar -->
+    <header class="navbar">
+      <div class="logo">EchoEASE</div>
+      <nav class="nav-links">
+        <a href="main.html">Home</a>
+        <a href="About.html">About</a>
+        <a href="#register">Register</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </header>
+    
+    <section class="container">
+      <header id="signup-header">Sign Up</header>
+      <form action="#" class="form">
+        <div class="input-box">
+          <label>Full Name</label>
+          <input type="text" placeholder="Enter full name" required />
+        </div>
+
+        <div class="input-box">
+          <label>Email Address</label>
+          <input type="text" placeholder="Enter email address" required />
+        </div>
+
+        <div class="column">
+          <div class="input-box">
+            <label>Phone Number</label>
+            <input type="number" placeholder="Enter phone number" required />
+          </div>
+          <div class="input-box">
+            <label>Birth Date</label>
+            <input type="date" placeholder="Enter birth date" required />
+          </div>
+        </div>
+        <div class="gender-box">
+          <h3>Gender</h3>
+          <div class="gender-option">
+            <div class="gender">
+              <input type="radio" id="check-male" name="gender" checked />
+              <label for="check-male">male</label>
+            </div>
+            <div class="gender">
+              <input type="radio" id="check-female" name="gender" />
+              <label for="check-female">Female</label>
+            </div>
+            <div class="gender">
+              <input type="radio" id="check-other" name="gender" />
+              <label for="check-other">prefer not to say</label>
+            </div>
+          </div>
+        </div>
+        <div class="input-box address">
+          <label>Address</label>
+          <input type="text" placeholder="Enter street address" required />
+          <input type="text" placeholder="Enter street address line 2" required />
+          <div class="column">
+            <div class="select-box">
+              <select>
+                <option hidden>Country</option>
+                <option>Nepal</option>
+                <option>Portugal</option>
+                <option>Brazil</option>
+                <option>France</option>
+              </select>
+            </div>
+            <input type="text" placeholder="Enter your city" required />
+          </div>
+          <div class="column">
+            <input type="text" placeholder="Enter your region" required />
+            <input type="number" placeholder="Enter postal code" required />
+          </div>
+        </div>
+        <button id="glowing-button">Submit</button>
+      </form>
+    </section>
+
+    <footer>
+      <div class="footer-div-info">
+          <a href="#" class="logo">EchoEase</a>
+          <p>Relax, Study, and Vibe with Authenticity</p>
+      </div>
+      <p>© 2025 EchoEASE - All Rights Reserved</p>
+      <div class="footer-div-socialmedia">
+          <a href="#">Instagram</a>
+          <a href="#">Facebook</a>
+          <a href="https://github.com/detiuaveiro/infor2024-ap--infor2024-ap-g42">GitHub</a>
+      </div>
+  </footer>
+  
+  </body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly User Visits Statistics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+        .container {
+            width: 80%;
+            max-width: 900px;
+            text-align: center;
+        }
+        canvas {
+            margin-top: 20px;
+        }
+        .buttons {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #ddd;
+        }
+
+        /* NAv Bar */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 30px;
+    background-color: #1a012a; 
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #00f0ff; 
+    font-family: 'Arial', sans-serif;
+}
+
+.nav-links {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 1em;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: 2px solid #00f0ff;
+    border-radius: 20px;
+    background: transparent;
+    transition: all 0.3s ease-in-out;
+}
+
+.nav-links a:hover {
+    background-color: #00f0ff;
+    color: #1a012a; /* Text changes to match navbar background */
+    box-shadow: 0 0 15px #00f0ff;
+}
+
+/*Nav Bar ends*/
+
+
+    </style>
+</head>
+<body>
+
+<!--NAv BAr-->
+<header class="navbar">
+    <div class="logo">EchoEASE</div>
+    <nav class="nav-links">
+        <a href="main.html">Home</a>
+        <a href="About.html">About</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Monthly User Visits Chart (2023 - January 2025)</h2>
+    <canvas id="userChart"></canvas>
+    <div class="buttons">
+        <button onclick="changeChartType('line')">Line</button>
+        <button onclick="changeChartType('bar')">Bar</button>
+        <button onclick="changeChartType('pie')">Pie</button>
+    </div>
+</div>
+
+<script>
+    // Data for the chart
+    const labels = [
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+    ];
+
+    // Randomly generated data for 3 years (2023, 2024, 2025)
+    const data2023 = [350, 600, 450, 700, 500, 800, 550, 950, 650, 400, 600, 850];
+    const data2024 = [500, 650, 700, 550, 950, 1000, 600, 700, 750, 800, 850, 950];
+    const data2025 = [600, 700, 650, 800, 850, 750, 950, 1000, 1050, 800, 600, 950];
+
+    
+    let currentChartType = 'line';
+
+    const ctx = document.getElementById('userChart').getContext('2d');
+
+    let chart = new Chart(ctx, {
+        type: currentChartType,
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: '2023',
+                    data: data2023,
+                    borderColor: 'rgb(255, 99, 132)',
+                    backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                    fill: false
+                },
+                {
+                    label: '2024',
+                    data: data2024,
+                    borderColor: 'rgb(54, 162, 235)',
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    fill: false
+                },
+                {
+                    label: '2025 (up to Jan)',
+                    data: data2025,
+                    borderColor: 'rgb(75, 192, 192)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    fill: false
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            },
+            plugins: {
+                tooltip: {
+                    mode: 'index',
+                    intersect: false,
+                }
+            }
+        }
+    });
+
+    
+    function changeChartType(type) {
+        chart.destroy(); 
+        currentChartType = type; 
+
+        chart = new Chart(ctx, {
+            type: currentChartType,
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: '2023',
+                        data: data2023,
+                        borderColor: 'rgb(255, 99, 132)',
+                        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                        fill: currentChartType === 'bar' || currentChartType === 'pie'
+                    },
+                    {
+                        label: '2024',
+                        data: data2024,
+                        borderColor: 'rgb(54, 162, 235)',
+                        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                        fill: currentChartType === 'bar' || currentChartType === 'pie'
+                    },
+                    {
+                        label: '2025 (up to Jan)',
+                        data: data2025,
+                        borderColor: 'rgb(75, 192, 192)',
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        fill: currentChartType === 'bar' || currentChartType === 'pie'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                    }
+                }
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
