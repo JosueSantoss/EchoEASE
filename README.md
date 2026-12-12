@@ -52,11 +52,11 @@ EchoEASE/
 
 1. **Clonar o repositório:**
    ```bash
-   git clone https://github.com/detiuaveiro/infor2024-ap--infor2024-ap-g42.git
+   git clone https://github.com/detiuaveiro/infor2024-ap--infor2024-ap-g42.git](https://github.com/JosueSantoss/EchoEASE.git
    ```
 2. **Aceder à pasta do projeto:**
    ```bash
-   cd infor2024-ap--infor2024-ap-g42
+   cd echoEASE
    ```
 3. **Abrir no navegador:**
    * Basta abrir o ficheiro `index.html` diretamente no seu navegador web preferido, ou utilizar uma extensão como o **Live Server** (no VS Code) para uma melhor experiência de desenvolvimento e carregamento de áudio/scripts.
